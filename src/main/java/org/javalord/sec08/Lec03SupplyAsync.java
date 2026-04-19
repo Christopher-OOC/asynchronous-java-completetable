@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executors;
 
 public class Lec03SupplyAsync {
 
@@ -14,7 +15,6 @@ public class Lec03SupplyAsync {
     static void main(String[] args) {
         log.info("main starts");
 
-//        var cf = fastTask();
         var cf = slowTask();
         cf.thenAccept(v -> log.info("value = {}", v));
 
@@ -25,12 +25,11 @@ public class Lec03SupplyAsync {
 
     private static CompletableFuture<String> slowTask() {
         log.info("slowTask starts");
-        var cf = new CompletableFuture<String>();
 
-        Thread.ofVirtual().start(() -> {
+        CompletableFuture<String> cf = CompletableFuture.supplyAsync(() -> {
             CommonUtils.sleep(Duration.ofSeconds(2));
-            cf.complete("h1");
-        });
+            return "h1";
+        }, Executors.newVirtualThreadPerTaskExecutor());
 
         log.info("slowTask ends");
         return cf;

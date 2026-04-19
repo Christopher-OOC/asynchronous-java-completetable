@@ -1,8 +1,23 @@
 package org.javalord.util;
 
+import org.javalord.sec09.Lec05SuccessOrFailure;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.time.Duration;
 
 public class CommonUtils {
+
+    private static final Logger log = LoggerFactory.getLogger(CommonUtils.class.getName());
+
+
+    public static void sleep(String taskName, Duration duration) {
+        try {
+            Thread.sleep(duration);
+        } catch (InterruptedException e) {
+            log.info("{} is cancelled", taskName);
+        }
+    }
 
     public static void sleep(Duration duration) {
         try {
